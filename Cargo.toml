@@ -1,0 +1,29 @@
+[package]
+name = "dataweb"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "DataWeb: Servo-based browser automation as a DataCode native module"
+license = "MPL-2.0"
+
+# Standalone workspace: DataCode never links this crate. Build it with
+#   cargo build --manifest-path DataWeb/Cargo.toml --release
+[workspace]
+
+[lib]
+name = "dataweb"
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+datacode_abi = { path = "../datacode_sdk/datacode_abi" }
+datacode_sdk = { path = "../datacode_sdk" }
+browser-ipc = { git = "https://github.com/igornet0/RustBrowser", rev = "6c67b5ceba618dc371c579f05000fad13c907458" }
+browser-core = { git = "https://github.com/igornet0/RustBrowser", rev = "6c67b5ceba618dc371c579f05000fad13c907458" }
+base64 = "0.22"
+serde_json = "1"
+url = "2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,4 @@
+[submodule "crates/datacode_sdk"]
+	path = crates/datacode_sdk
+	url = https://github.com/igornet0/Datacode-sdk.git
+	branch = main
